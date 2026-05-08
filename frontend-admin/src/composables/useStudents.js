@@ -70,10 +70,20 @@ export function useStudents() {
 
   const studentCount = computed(() => students.value.length)
 
+  const updateStudent = (id, data) => {
+    const index = students.value.findIndex(s => s.id === id)
+    if (index > -1) {
+      students.value[index] = { ...students.value[index], ...data }
+      return true
+    }
+    return false
+  }
+
   return {
     students,
     studentCount,
     addStudent,
+    updateStudent,
     deleteStudent
   }
 }
