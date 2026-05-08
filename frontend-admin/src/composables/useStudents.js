@@ -59,6 +59,15 @@ export function useStudents() {
     return newStudent
   }
 
+  const updateStudent = (id, studentData) => {
+    const index = students.value.findIndex(s => s.id === id)
+    if (index > -1) {
+      students.value[index] = { ...students.value[index], ...studentData }
+      return true
+    }
+    return false
+  }
+
   const deleteStudent = (id) => {
     const index = students.value.findIndex(s => s.id === id)
     if (index > -1) {
@@ -74,6 +83,7 @@ export function useStudents() {
     students,
     studentCount,
     addStudent,
+    updateStudent,
     deleteStudent
   }
 }
